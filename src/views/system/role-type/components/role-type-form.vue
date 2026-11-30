@@ -131,6 +131,23 @@ defineExpose({
           </el-form-item>
         </el-col>
         <el-col :span="24">
+          <el-form-item label="可分配角色数" prop="maxRoleCount">
+            <el-input-number
+              v-model="addUpdateForm.maxRoleCount"
+              class="w-full!"
+              :max="9999"
+              :min="0"
+              placeholder="请输入最多可分配角色数"
+              value-on-clear="min"
+            />
+          </el-form-item>
+        </el-col>
+        <el-col v-if="state.operationStatus === 'update' && addUpdateForm.roleCount != null" :span="24">
+          <el-form-item label="已拥有角色数">
+            <el-input :model-value="String(addUpdateForm.roleCount)" disabled placeholder="该分类下已拥有的角色数量" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="24">
           <el-form-item label="类型备注" prop="remark">
             <el-input
               v-model="addUpdateForm.remark"
