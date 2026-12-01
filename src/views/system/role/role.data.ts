@@ -23,7 +23,6 @@ export const sysRoleOperationRules: FormRules<Required<SysRoleOperationRequest>>
   roleSort: [{ required: true, message: '请输入显示顺序', trigger: ['blur', 'change'] }],
   roleStatus: [{ required: true, message: '请选择状态', trigger: ['blur', 'change'] }],
   dataScope: [{ required: true, message: '请选择数据范围', trigger: ['blur', 'change'] }],
-  remark: [{ required: true, message: '请输入角色描述', trigger: ['blur', 'change'] }],
 }
 
 /**

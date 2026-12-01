@@ -112,16 +112,6 @@ defineExpose({
     >
       <el-row>
         <el-col :span="24">
-          <el-form-item label="角色名称" prop="roleName">
-            <el-input v-model="addUpdateForm.roleName" placeholder="请输入角色名称" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="24">
-          <el-form-item label="角色编码" prop="roleCode">
-            <el-input v-model="addUpdateForm.roleCode" placeholder="请输入角色编码" />
-          </el-form-item>
-        </el-col>
-        <el-col :span="24">
           <el-form-item label="角色分类" prop="roleTypeId">
             <role-type-select
               ref="roleTypeSelectRef"
@@ -129,6 +119,16 @@ defineExpose({
               :fallback-label="addUpdateForm.roleTypeName || ''"
               placeholder="请选择角色分类"
             />
+          </el-form-item>
+        </el-col>
+        <el-col :span="24">
+          <el-form-item label="角色名称" prop="roleName">
+            <el-input v-model="addUpdateForm.roleName" placeholder="请输入角色名称" />
+          </el-form-item>
+        </el-col>
+        <el-col :span="24">
+          <el-form-item label="角色编码" prop="roleCode">
+            <el-input v-model="addUpdateForm.roleCode" placeholder="请输入角色编码" />
           </el-form-item>
         </el-col>
         <el-col :span="24">

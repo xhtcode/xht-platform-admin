@@ -8,7 +8,6 @@ import { generateUUID } from '@/utils/index'
 import router from '@/router/index'
 import { storeToRefs } from 'pinia'
 import useLogoutStore from '@/hooks/use-logout-store.ts'
-import { useRoute } from 'vue-router'
 
 // 默认配置
 const defaultConfig: AxiosRequestConfig = {
@@ -28,18 +27,13 @@ const defaultConfig: AxiosRequestConfig = {
  * 响应拦截器保持 axios 原生返回契约（始终返回 AxiosResponse），业务信封的解包由各入口方法统一完成。
  */
 class XhtHttpRequest {
-  private readonly _config: AxiosRequestConfig
+
   private readonly axiosInstance: AxiosInstance
 
   constructor(configInfo: AxiosRequestConfig) {
-    this._config = configInfo
     this.axiosInstance = axios.create(configInfo)
     this.initRequest()
     this.initResponse()
-  }
-
-  get config(): AxiosRequestConfig {
-    return this._config
   }
 
   /**
@@ -51,7 +45,6 @@ class XhtHttpRequest {
       (config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
         const userStore = useUserInfoStore()
         const { userInfo, hasToken, getAccessToken } = storeToRefs(userStore)
-        console.log('userStore', userStore.userInfo, hasToken)
         // 设置认证信息（登录、验证码等公开接口通过 skipToken 跳过）
         if (!config.skipToken && hasToken.value) {
           config.headers.set(HEADER_AUTHORIZATION, `Bearer ${getAccessToken.value}`)

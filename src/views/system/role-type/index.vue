@@ -152,7 +152,7 @@ onMounted(async () => {
       <xht-column-index :current="queryParams.current" :size="queryParams.size" />
       <el-table-column v-if="columnOption.typeCode?.visible" label="类型编码" min-width="160" prop="typeCode" />
       <el-table-column v-if="columnOption.typeName?.visible" label="类型名称" min-width="140" prop="typeName" />
-      <el-table-column v-if="columnOption.maxRoleCount?.visible" align="center" label="最多可分配角色数" min-width="140" prop="maxRoleCount" />
+      <el-table-column v-if="columnOption.maxRoleCount?.visible" align="center" label="可分配量" min-width="100" prop="maxRoleCount" />
       <el-table-column v-if="columnOption.typeStatus?.visible" align="center" label="类型状态" prop="typeStatus" width="100" sortable>
         <template #default="{ row }">
           <xht-enum-tag :filter-label="row.typeStatus" :data="roleTypeStatusEnum" />

@@ -23,7 +23,7 @@ export interface SysRoleTypeResponse extends MetaResponse {
   typeName: string // 类型名称
   typeStatus: RoleTypeStatus // 状态（0正常 1停用）
   typeSort: number // 显示顺序
-  maxRoleCount?: number // 最多可分配角色数
+  maxRoleCount?: number // 可分配量
   roleCount?: number // 已拥有的角色数量（仅详情查询返回）
   remark?: string // 备注
 }

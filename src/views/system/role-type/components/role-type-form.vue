@@ -104,13 +104,27 @@ defineExpose({
     >
       <el-row>
         <el-col :span="24">
+          <el-form-item label="类型名称" prop="typeName">
+            <el-input v-model="addUpdateForm.typeName" :maxlength="50" clearable placeholder="请输入类型名称" show-word-limit />
+          </el-form-item>
+        </el-col>
+        <el-col :span="24">
           <el-form-item label="类型编码" prop="typeCode">
             <el-input v-model="addUpdateForm.typeCode" :maxlength="50" clearable placeholder="请输入类型编码，如 AUDIT" show-word-limit />
           </el-form-item>
         </el-col>
         <el-col :span="24">
-          <el-form-item label="类型名称" prop="typeName">
-            <el-input v-model="addUpdateForm.typeName" :maxlength="50" clearable placeholder="请输入类型名称" show-word-limit />
+          <el-form-item label="可分配量" prop="maxRoleCount">
+            <el-input-number
+              v-model="addUpdateForm.maxRoleCount"
+              class="w-full!"
+              :max="999"
+              :min="0"
+              placeholder="请输入可分配量"
+              value-on-clear="min"
+            >
+              <template #suffix>{{ addUpdateForm.roleCount }}/{{ addUpdateForm.maxRoleCount || 0 }}</template>
+            </el-input-number>
           </el-form-item>
         </el-col>
         <el-col :span="24">
@@ -128,23 +142,6 @@ defineExpose({
               placeholder="请输入类型显示顺序"
               value-on-clear="min"
             />
-          </el-form-item>
-        </el-col>
-        <el-col :span="24">
-          <el-form-item label="可分配角色数" prop="maxRoleCount">
-            <el-input-number
-              v-model="addUpdateForm.maxRoleCount"
-              class="w-full!"
-              :max="9999"
-              :min="0"
-              placeholder="请输入最多可分配角色数"
-              value-on-clear="min"
-            />
-          </el-form-item>
-        </el-col>
-        <el-col v-if="state.operationStatus === 'update' && addUpdateForm.roleCount != null" :span="24">
-          <el-form-item label="已拥有角色数">
-            <el-input :model-value="String(addUpdateForm.roleCount)" disabled placeholder="该分类下已拥有的角色数量" />
           </el-form-item>
         </el-col>
         <el-col :span="24">
