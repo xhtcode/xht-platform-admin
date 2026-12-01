@@ -45,6 +45,9 @@ const syncCheckStatus = () => {
   const halfCheckedKeys = menuTree.value?.getHalfCheckedKeys() || []
   checkedKeys.value = menuTree.value?.getCheckedKeys() || []
   indeterminateStatus.value = halfCheckedKeys.length > 0
+  if (indeterminateStatus.value) {
+    checkedKeys.value.push(...halfCheckedKeys)
+  }
   checkAllStatus.value = state.menuTotal > 0 && checkedKeys.value.length === state.menuTotal
 }
 

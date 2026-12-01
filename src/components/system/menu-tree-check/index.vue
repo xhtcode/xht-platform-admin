@@ -1,97 +1,101 @@
 <script lang="ts" setup>
-import type { SysMenuTreeResponse } from '@/service/model/system/menu.model'
-import { queryToolsMenuTree } from '@/service/api/system/menu.api'
-import { menuTypeEnum } from '@/service/enums/system/menu.enum'
-import type { MenuTreeCheckEmits, MenuTreeCheckProps } from '@/components/system/menu-tree-check/types'
+import type { MenuTreeCheckData, MenuTreeCheckEmits, MenuTreeCheckProps } from '@/components/system/menu-tree-check/types'
+import type { CheckboxValueType } from 'element-plus'
+import type { SysMenuResponse } from '@/service/model/system/menu.model.ts'
 
-defineOptions({ name: 'MenuTree' })
+defineOptions({ name: 'MenuTreeCheck' })
 
 const props = withDefaults(defineProps<MenuTreeCheckProps>(), {
-  modelValue: () => [],
-  disabled: false,
-  showTopMenu: false,
-  type: 'ALL',
+  menuList: () => [],
 })
-
 const emits = defineEmits<MenuTreeCheckEmits>()
-
-const menuTreeRef = ref<any>()
-const modelValue = useVModel(props, 'modelValue', emits)
-const menuTree = ref<SysMenuTreeResponse[]>([])
-
+const menuTreeRef = useTemplateRef('menuTreeRef')
 /**
- * 获取菜单树数据
+ * 设置选中的菜单ID
+ * @description 设置选中的菜单ID，会覆盖默认的选中状态
+ * @param { ModeIdArray } menuIds - 菜单ID数组
  */
-const getMenuTree = async () => {
-  try {
-    const response = await queryToolsMenuTree()
-    let treeData = response.data
-    // 如果需要显示顶级菜单选项
-    if (props.showTopMenu) {
-      const topMenu = {
-        id: '0',
-        menuName: '顶级菜单',
-        menuType: menuTypeEnum.M.value,
-        children: treeData,
-      } as any
-      treeData = [topMenu]
-    }
-    menuTree.value = treeData
-  } catch (error) {
-    console.error('获取菜单树数据失败:', error)
+const setCheckedKeys = (menuIds: ModeIdArray) => {
+  menuTreeRef.value?.setCheckedKeys(menuIds || [])
+}
+/**
+ * 获取所有选中的菜单ID
+ * @description 获取所有选中的菜单ID，包括半选中的
+ * @returns MenuTreeCheckData
+ */
+const getAllCheckedKeys = (): MenuTreeCheckData => {
+  const halfCheckedKeys = menuTreeRef.value?.getHalfCheckedKeys() || []
+  const checkedKeys = menuTreeRef.value?.getCheckedKeys() || []
+  return {
+    halfCheckedKeys,
+    checkedKeys,
+    allCheckedKeys: [...halfCheckedKeys, ...checkedKeys],
   }
 }
-
 /**
- * 处理节点选中事件（多选模式）
+ * 过滤菜单树
+ * @param value
  */
-const handleCheck = (_: any, { checkedNodes, checkedKeys }: any) => {
-  modelValue.value = checkedKeys
-  emits('change', checkedNodes)
+const filterMenuTree = (value: string) => {
+  menuTreeRef.value?.filter(value)
 }
-
 /**
- * 设置选中节点
+ * 定义查询事件
+ * @param value
+ * @param data
  */
-const setCheckedKeys = (keys: string[]) => {
-  menuTreeRef.value?.setCheckedKeys(keys)
+const filterNodeMethod = (value: string, data: any) => {
+  if (!value) return true
+  return data.deptName.includes(value)
 }
-
 /**
- * 获取选中的节点数据
+ * 处理展开/收起所有节点
+ * @param check - 布尔值，true表示展开所有节点，false表示收起所有节点
  */
-const getCheckedNodes = () => {
-  return menuTreeRef.value?.getCheckedNodes()
+const handleExpand = (check: CheckboxValueType) => {
+  const nodes = menuTreeRef.value?.store._getAllNodes()
+  if (nodes) {
+    for (let i = 0; i < nodes.length; i++) {
+      nodes[i].expanded = check as boolean
+    }
+  }
 }
-
-onMounted(() => {
-  getMenuTree()
-})
-
+/**
+ * 处理选中节点变化
+ * @param _ - 传递给 data 属性的数组中该节点所对应的对象
+ * @param node - 树目前的选中状态对象，包含 checkedNodes、checkedKeys、halfCheckedNodes、halfCheckedKeys 四个属性
+ */
+const handleCheck = (_: SysMenuResponse, node: any) => {
+  const halfCheckedKeys = node.halfCheckedKeys || []
+  const checkedKeys = node.checkedKeys || []
+  emits('check', {
+    halfCheckedKeys,
+    checkedKeys,
+    allCheckedKeys: [...halfCheckedKeys, ...checkedKeys],
+  })
+}
 // 暴露方法给父组件
 defineExpose({
   setCheckedKeys,
-  getCheckedNodes,
+  getAllCheckedKeys,
+  filterMenuTree,
+  handleExpand,
 })
 </script>
 
 <template>
   <el-tree
     ref="menuTreeRef"
-    :data="menuTree"
+    :data="menuList"
     :props="{ children: 'children', label: 'menuName' }"
-    :disabled="disabled"
-    :default-expand-all="true"
-    :show-checkbox="true"
-    check-strictly
+    default-expand-all
+    show-checkbox
     node-key="id"
-    class="user-select-none menu-tree"
+    highlight-current
+    :filter-node-method="filterNodeMethod"
     @check="handleCheck"
+    class="user-select-none"
   />
 </template>
 
-<style scoped lang="scss">
-.menu-tree {
-  width: 100%;
-}
-</style>
+<style scoped lang="scss"></style>

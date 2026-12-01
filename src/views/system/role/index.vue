@@ -21,7 +21,9 @@ const roleTypeTreeRef = useTemplateRef('roleTypeTreeRef')
 const queryFormRef = useTemplateRef<FormInstance>('queryFormRef')
 
 const state = reactive<TableQueryPageState<SysRoleQueryRequest, SysRoleResponse>>({
-  queryParams: {}, // 查询参数
+  queryParams: {
+    ascName: 'roleStatus',
+  }, // 查询参数
   total: 0, // 总条目数
   pages: 0, // 总页数
   searchStatus: false, // 是否显示搜索区域
