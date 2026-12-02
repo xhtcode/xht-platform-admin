@@ -58,7 +58,6 @@ const show = (roleTypeId: ModeIdType, typeName?: string) => {
       checkAllStatus.value = data.checkedMenuIds.length === data.menuTotal
       // 等树渲染完成再回显，避免 setCheckedKeys 作用在旧数据上
       nextTick(() => {
-        console.log(data.checkedMenuIds)
         menuTreeRef.value?.setCheckedKeys(data.checkedMenuIds)
       })
     })

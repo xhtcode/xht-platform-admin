@@ -110,7 +110,7 @@ declare global {
    * 由ThemeStore提取去除响应式包装的类型，用于定义主题默认设置
    */
   type ThemeDefaultSetting = {
-    [K in keyof ThemeStore]?: UnwrapRef<ThemeStore[K]>
+    [K in Exclude<keyof ThemeStore, 'resetTheme'>]: UnwrapRef<ThemeStore[K]>
   }
 
   /**
