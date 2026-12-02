@@ -27,7 +27,6 @@ const defaultConfig: AxiosRequestConfig = {
  * 响应拦截器保持 axios 原生返回契约（始终返回 AxiosResponse），业务信封的解包由各入口方法统一完成。
  */
 class XhtHttpRequest {
-
   private readonly axiosInstance: AxiosInstance
 
   constructor(configInfo: AxiosRequestConfig) {

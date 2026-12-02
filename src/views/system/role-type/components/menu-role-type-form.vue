@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import type { CheckboxValueType } from 'element-plus'
-import type { SysMenuTreeResponse } from '@/service/model/system/menu.model'
 import type { SysRoleTypeMenuBindForm } from '@/service/model/system/role-type.model'
 import { roleTypeMenuBind, selectMenuIdByRoleTypeId } from '@/service/api/system/role-type.api'
 import { useMessage } from '@/hooks/use-message'
@@ -82,14 +81,11 @@ const handleExpand = (check: CheckboxValueType) => {
 
 /**
  * 处理全选/取消全选操作
+ * @description 全选需要父子级联，走组件的 toggleAllChecked（与回显语义分离）
  * @param check - 布尔值，true表示选中所有节点，false表示取消选中所有节点
  */
 const handleSelectAll = (check: CheckboxValueType) => {
-  if (check) {
-    menuTreeRef.value?.setCheckedKeys(treeData.value.map((item: SysMenuTreeResponse) => item.id))
-  } else {
-    menuTreeRef.value?.setCheckedKeys([])
-  }
+  menuTreeRef.value?.toggleAllChecked(check as boolean)
 }
 
 /**

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { MenuTreeCheckData, MenuTreeCheckEmits, MenuTreeCheckProps } from '@/components/system/menu-tree-check/types'
 import type { CheckboxValueType } from 'element-plus'
-import type { SysMenuResponse } from '@/service/model/system/menu.model.ts'
+import type { SysMenuResponse, SysMenuTreeResponse } from '@/service/model/system/menu.model.ts'
 
 defineOptions({ name: 'MenuTreeCheck' })
 
@@ -16,7 +16,22 @@ const menuTreeRef = useTemplateRef('menuTreeRef')
  * @param { ModeIdArray } menuIds - 菜单ID数组
  */
 const setCheckedKeys = (menuIds: ModeIdArray) => {
-  menuTreeRef.value?.setCheckedKeys(menuIds || [])
+  menuTreeRef.value?.setCheckedKeys([])
+  menuIds?.forEach((menuId) => {
+    menuTreeRef.value?.setChecked(menuId, true, false)
+  })
+}
+
+/**
+ * 切换所有菜单的选中状态
+ * @param checked - 布尔值，true 表示选中所有菜单，false 表示取消选中所有菜单
+ */
+const toggleAllChecked = (checked: boolean) => {
+  if (checked) {
+    menuTreeRef.value?.setCheckedKeys(props.menuList.map((item: SysMenuTreeResponse) => item.id))
+  } else {
+    menuTreeRef.value?.setCheckedKeys([])
+  }
 }
 /**
  * 获取所有选中的菜单ID
@@ -77,6 +92,7 @@ const handleCheck = (_: SysMenuResponse, node: any) => {
 // 暴露方法给父组件
 defineExpose({
   setCheckedKeys,
+  toggleAllChecked,
   getAllCheckedKeys,
   filterMenuTree,
   handleExpand,
