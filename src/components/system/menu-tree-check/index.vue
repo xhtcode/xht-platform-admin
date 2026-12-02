@@ -10,6 +10,7 @@ const props = withDefaults(defineProps<MenuTreeCheckProps>(), {
 })
 const emits = defineEmits<MenuTreeCheckEmits>()
 const menuTreeRef = useTemplateRef('menuTreeRef')
+
 /**
  * 设置选中的菜单ID
  * @description 设置选中的菜单ID，会覆盖默认的选中状态
@@ -33,6 +34,7 @@ const toggleAllChecked = (checked: boolean) => {
     menuTreeRef.value?.setCheckedKeys([])
   }
 }
+
 /**
  * 获取所有选中的菜单ID
  * @description 获取所有选中的菜单ID，包括半选中的
@@ -47,6 +49,7 @@ const getAllCheckedKeys = (): MenuTreeCheckData => {
     allCheckedKeys: [...halfCheckedKeys, ...checkedKeys],
   }
 }
+
 /**
  * 过滤菜单树
  * @param value
@@ -54,6 +57,7 @@ const getAllCheckedKeys = (): MenuTreeCheckData => {
 const filterMenuTree = (value: string) => {
   menuTreeRef.value?.filter(value)
 }
+
 /**
  * 定义查询事件
  * @param value
@@ -63,6 +67,7 @@ const filterNodeMethod = (value: string, data: any) => {
   if (!value) return true
   return data.deptName.includes(value)
 }
+
 /**
  * 处理展开/收起所有节点
  * @param check - 布尔值，true表示展开所有节点，false表示收起所有节点
@@ -75,6 +80,7 @@ const handleExpand = (check: CheckboxValueType) => {
     }
   }
 }
+
 /**
  * 处理选中节点变化
  * @param _ - 传递给 data 属性的数组中该节点所对应的对象
@@ -89,7 +95,10 @@ const handleCheck = (_: SysMenuResponse, node: any) => {
     allCheckedKeys: [...halfCheckedKeys, ...checkedKeys],
   })
 }
-// 暴露方法给父组件
+
+/**
+ * 暴露方法给父组件
+ */
 defineExpose({
   setCheckedKeys,
   toggleAllChecked,
