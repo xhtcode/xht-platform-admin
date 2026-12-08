@@ -29,3 +29,19 @@ export interface PhoneLoginForm {
    */
   phoneCode: string
 }
+
+/**
+ * 授权服务器令牌端点响应类型
+ *
+ * 由 TokenEndpointSuccessHandler 直接序列化 Oauth2TokenResponse 返回，
+ * 字段为下划线命名；scopes 为空格分隔字符串，需前端拆分。
+ */
+export interface OAuth2TokenEndpointResponse {
+  access_token?: string
+  refresh_token?: string
+  token_type?: string
+  /** 空格分隔的权限范围 */
+  scopes?: string
+  expires_in?: number
+  grant_type?: string
+}

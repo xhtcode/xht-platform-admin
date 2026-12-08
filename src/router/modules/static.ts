@@ -22,6 +22,16 @@ const StaticRouter: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/oauth2/callback',
+    name: 'Oauth2Callback',
+    component: () => import('@/views/oauth2/callback/index.vue'),
+    meta: {
+      title: '统一身份认证登录',
+      hiddenStatus: true,
+      ignoreAuth: true,
+    },
+  },
+  {
     path: '/redirect/:path(.*)',
     name: 'RedirectViewIndex',
     component: () => import('@/views/other/redirect.vue'),

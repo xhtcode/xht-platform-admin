@@ -1,6 +1,7 @@
-import request from '@/utils/request'
-import type { CaptchaResponse, LoginRequest, PhoneLoginForm } from '@/service/model/login/login.model'
+import request, { requestRaw } from '@/utils/request'
+import type { CaptchaResponse, LoginRequest, OAuth2TokenEndpointResponse, PhoneLoginForm } from '@/service/model/login/login.model'
 import type { ApiResponse } from 'axios'
+import qs from 'qs'
 
 const baseAdminURL = import.meta.env.VITE_ADMIN_API_PREFIX
 const baseAuthURL = import.meta.env.VITE_AUTH_API_PREFIX
@@ -74,6 +75,43 @@ export const loginInPhone = (data: PhoneLoginForm): Promise<ApiResponse<TokenInf
       ...data,
     },
   })
+}
+
+/**
+ * 授权码兑换令牌（PKCE）
+ *
+ * 令牌端点返回扁平结构（非统一信封），故用 requestRaw；
+ * scopes 为空格分隔字符串，需拆分为数组后写入令牌。
+ *
+ * @param code 授权码
+ * @param codeVerifier 授权阶段本地生成的校验值
+ * @returns 令牌信息
+ */
+export const exchangeCodeForToken = (code: string, codeVerifier: string): Promise<TokenInfo> => {
+  const clientId = import.meta.env.VITE_OAUTH2_CLIENT_ID
+  const redirectUri = import.meta.env.VITE_OAUTH2_REDIRECT_URI
+  return requestRaw<OAuth2TokenEndpointResponse>({
+    url: '/oauth2/token',
+    baseURL: baseAuthURL,
+    method: 'post',
+    // 公开客户端无令牌，且切换为表单编码
+    skipToken: true,
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    data: qs.stringify({
+      grant_type: 'authorization_code',
+      code,
+      redirect_uri: redirectUri,
+      client_id: clientId,
+      code_verifier: codeVerifier,
+    }),
+  }).then((res) => ({
+    access_token: res.access_token,
+    refresh_token: res.refresh_token,
+    token_type: res.token_type,
+    expires_in: res.expires_in,
+    scope: res.scopes ? res.scopes.split(' ') : [],
+    additional_parameters: {},
+  }))
 }
 
 /**

@@ -1,5 +1,8 @@
 <script lang="ts" setup>
+import { useRoute } from 'vue-router'
 import { useMessage } from '@/hooks/use-message'
+import { generateCodeChallenge, generateCodeVerifier, generateState, PKCE_REDIRECT_KEY, PKCE_STATE_KEY, PKCE_VERIFIER_KEY } from '@/utils/pkce'
+import { resolveLoginRedirect } from '@/views/login/login-redirect'
 
 defineOptions({
   name: 'Login',
@@ -17,6 +20,7 @@ type LoginMode = 'password' | 'qrcode' | 'phone' | 'wechat' | 'qq' | 'dinging'
 
 // 第三方登录
 const activeLoginType = ref<LoginMode>('password')
+const route = useRoute()
 
 /**
  * 切换登录方式
@@ -28,6 +32,32 @@ const handleChangeLoginType = (type: LoginMode) => {
   } else {
     useMessage().warning('第三方登录暂未开放，请使用账号密码登录')
   }
+}
+
+/**
+ * 发起统一身份认证登录（PKCE 授权码模式）
+ *
+ * 本地生成并暂存 code_verifier 与 state，拼接授权端点地址后由浏览器跳转；
+ * 回调页取回 verifier 兑换令牌。与密码/短信登录完全独立。
+ */
+const handleSsoLogin = async () => {
+  const codeVerifier = generateCodeVerifier()
+  const codeChallenge = await generateCodeChallenge(codeVerifier)
+  const state = generateState()
+  sessionStorage.setItem(PKCE_VERIFIER_KEY, codeVerifier)
+  sessionStorage.setItem(PKCE_STATE_KEY, state)
+  sessionStorage.setItem(PKCE_REDIRECT_KEY, resolveLoginRedirect(route.query))
+
+  const params = new URLSearchParams({
+    response_type: 'code',
+    client_id: import.meta.env.VITE_OAUTH2_CLIENT_ID,
+    redirect_uri: import.meta.env.VITE_OAUTH2_REDIRECT_URI,
+    scope: import.meta.env.VITE_OAUTH2_SCOPE,
+    state,
+    code_challenge: codeChallenge,
+    code_challenge_method: 'S256',
+  })
+  window.location.href = `${import.meta.env.VITE_OAUTH2_AUTHORIZE_URL}?${params.toString()}`
 }
 </script>
 
@@ -62,6 +92,8 @@ const handleChangeLoginType = (type: LoginMode) => {
             <qrcode-form v-if="activeLoginType === 'qrcode'" key="qrcode" />
           </Transition>
         </div>
+        <!-- 统一身份认证登录（PKCE 授权码模式） -->
+        <el-button class="sso-login-button" size="large" @click="handleSsoLogin">统一身份认证登录</el-button>
         <div class="divider">
           <span>其它登录方式</span>
         </div>
@@ -162,6 +194,22 @@ const handleChangeLoginType = (type: LoginMode) => {
         padding: 0 1rem;
         color: var(---divider-text-color);
         font-size: 0.8rem;
+      }
+    }
+
+    .sso-login-button {
+      width: 100%;
+      height: 32px;
+      margin-bottom: 1rem;
+      border-radius: 5px;
+      border: 1px solid #3b82f6;
+      background: transparent;
+      color: #3b82f6;
+      font-size: 0.8rem;
+
+      &:hover {
+        background: #3b82f6;
+        color: #fff;
       }
     }
   }

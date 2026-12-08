@@ -79,7 +79,7 @@ importers:
         specifier: ^0.2.3
         version: 0.2.3
       '@types/qs':
-        specifier: ^6.14.0
+        specifier: ^6.15.0
         version: 6.15.1
       '@types/sortablejs':
         specifier: ^1.15.8
