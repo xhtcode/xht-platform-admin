@@ -25,8 +25,6 @@ declare global {
     current?: number //页码
     ascName?: string //正序排序字段名称
     descName?: string //倒序排序字段名称
-    quick?: boolean // 快速搜索
-    keyWord?: string //关键字
     [key: string]: any
   }
 
@@ -93,7 +91,7 @@ declare global {
     loadingStatus: boolean // 加载状态
     refreshTable: boolean // 刷新表格状态
     expandAllStatus: boolean // 展开所有状态
-    searchStatus: boolean // 是否显示搜索区域
+    searchStatus?: boolean // 是否显示搜索区域
     queryParams: Req // 查询参数
     tableList: Res[] // 表格数据列表
     selectedRows?: Res[]

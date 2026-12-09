@@ -55,7 +55,7 @@ export interface SysExampleOperationRequest extends SysExampleVo, BasicFormReque
 
 要点：
 - `id` 用全局 `ModeIdType`，禁止 `string | number`。
-- 查询入参 `extends PageQueryRequest`（自带 `size/current/ascName/descName/quick/keyWord`），响应 `extends MetaResponse`（自带 `createBy/createTime/updateBy/updateTime`）。
+- 查询入参 `extends PageQueryRequest`（自带 `size/current/ascName/descName`），响应 `extends MetaResponse`（自带 `createBy/createTime/updateBy/updateTime`）。
 
 ## 2. enum
 
@@ -199,7 +199,6 @@ const state = reactive<TableQueryPageState<SysExampleQueryRequest, SysExampleRes
   }, // 查询参数
   total: 0, // 总条目数
   pages: 0, // 总页数
-  searchStatus: false, // 是否显示搜索区域
   tableList: [], // 表格数据列表
   selectedRows: [], // 选中行数据
   loadingStatus: false, // 加载状态
@@ -255,18 +254,7 @@ onMounted(async () => {
 <template>
   <div class="xht-view-container h-full">
     <el-form ref="queryFormRef" :disabled="state.loadingStatus" :model="queryParams" class="user-select-none" label-width="80px">
-      <el-row v-if="!state.searchStatus">
-        <el-col :xs="24" :sm="12" :md="8" :lg="8" :xl="4">
-          <el-form-item label="关键字" prop="keyWord">
-            <el-input v-model="queryParams.keyWord" :maxlength="100" placeholder="请输入关键字" show-word-limit />
-          </el-form-item>
-        </el-col>
-        <el-col :xs="24" :sm="12" :md="8" :lg="8" :xl="4" class="text-center">
-          <el-button :icon="Search" type="primary" @click="handlePageQuery">查询</el-button>
-          <el-button :icon="Refresh" @click="resetQuery">重置</el-button>
-        </el-col>
-      </el-row>
-      <el-row v-else>
+      <el-row>
         <el-col :xs="24" :sm="12" :md="8" :lg="8" :xl="4">
           <el-form-item label="名称" prop="exampleName">
             <el-input v-model="queryParams.exampleName" :maxlength="50" placeholder="请输入名称" show-word-limit />
@@ -286,10 +274,8 @@ onMounted(async () => {
 
     <table-tool-bar
       v-model:column-data="columnOption"
-      v-model:show-search="state.searchStatus"
       column-status
       refresh-status
-      search-status
       @refresh="resetQuery"
     >
       <el-button :icon="Plus" size="small" type="primary" @click="handleAdd" v-authorization="['sys:example:create']">新增</el-button>

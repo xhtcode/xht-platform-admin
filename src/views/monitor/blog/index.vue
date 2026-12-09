@@ -20,7 +20,6 @@ const state = reactive<TableQueryPageState<BLogQueryRequest, BLogResponse>>({
   }, // 查询参数
   total: 0, // 总条目数
   pages: 0, // 总页数
-  searchStatus: false, // 是否显示搜索区域
   tableList: [], // 表格数据列表
   selectedRows: [], // 选中行数据
   loadingStatus: false, // 加载状态
@@ -58,18 +57,7 @@ onMounted(async () => {
 <template>
   <div class="xht-view-container">
     <el-form ref="queryFormRef" :disabled="state.loadingStatus" :model="queryParams" class="user-select-none" label-width="80px">
-      <el-row v-if="!state.searchStatus">
-        <el-col :xl="4" :lg="6" :md="8" :sm="12" :xs="24">
-          <el-form-item label="关键字" prop="keyWord">
-            <el-input v-model="queryParams.keyWord" :maxlength="100" placeholder="请输入关键字" show-word-limit />
-          </el-form-item>
-        </el-col>
-        <el-col :xl="4" :lg="6" :md="8" :sm="12" :xs="24" class="text-center">
-          <el-button :icon="Search" type="primary" @click="handlePageQuery">查询</el-button>
-          <el-button :icon="Refresh" @click="resetQuery">重置</el-button>
-        </el-col>
-      </el-row>
-      <el-row v-else>
+      <el-row>
         <el-col :xl="4" :lg="6" :md="8" :sm="12" :xs="24">
           <el-form-item label="日志名称" prop="title">
             <el-input v-model="queryParams.title" placeholder="请输入日志名称" />
@@ -96,14 +84,7 @@ onMounted(async () => {
         </el-col>
       </el-row>
     </el-form>
-    <table-tool-bar
-      v-model:column-data="columnOption"
-      v-model:show-search="state.searchStatus"
-      column-status
-      refresh-status
-      search-status
-      @refresh="resetQuery"
-    />
+    <table-tool-bar v-model:column-data="columnOption" column-status refresh-status @refresh="resetQuery" />
     <el-table v-loading="state.loadingStatus" :data="state.tableList" border row-key="id" empty-text="暂无匹配数据 🔍 试试调整筛选条件吧！">
       <xht-column-index :current="queryParams.current" :size="queryParams.size" />
       <el-table-column v-if="columnOption.title?.visible" label="日志模块" min-width="220" prop="title">

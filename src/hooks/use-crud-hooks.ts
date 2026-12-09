@@ -39,8 +39,6 @@ export const useTableQueryPageHooks = <Req extends PageQueryRequest, Res extends
    */
   const handlePageQuery = async (): Promise<void> => {
     state.loadingStatus = true
-    // 快速搜索 状态设置
-    queryParams.value.quick = !state.searchStatus
     try {
       const response: ApiResponse<PageResponse<Res>> = await queryPageApi(queryParams.value)
       const { records = [], total = 0, pages = 0, current, size } = response.data
@@ -122,7 +120,6 @@ export const useTableQueryListHooks = <Req extends PageQueryRequest, Res extends
    */
   const handleListQuery = async (): Promise<void> => {
     state.loadingStatus = true
-    queryParams.value.quick = !state.searchStatus
     try {
       const response: ApiResponse<Res[]> = await queryPageApi(queryParams.value)
       state.tableList = response.data

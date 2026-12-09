@@ -43,7 +43,7 @@ const remoteMethod = (queryString: string | undefined) => {
     querySysDictPage({
       pageNum: 1,
       pageSize: 10,
-      keyWord: queryString,
+      dictName: queryString,
       descName: 'sortOrder',
       status: sysDictStatusEnum.ENABLED.value,
     })

@@ -19,7 +19,6 @@ const state = reactive<TableQueryListState<SysMenuQueryRequest, SysMenuTreeRespo
   loadingStatus: false, // 加载状态
   refreshTable: true, // 刷新表格状态
   expandAllStatus: false, // 展开所有状态
-  searchStatus: false, // 是否显示搜索区域
   queryParams: {}, // 查询参数
   tableList: [], // 表格数据列表
 })
@@ -79,20 +78,7 @@ onMounted(async () => {
 <template>
   <div class="xht-view-container">
     <el-form ref="queryFormRef" :disabled="state.loadingStatus" :model="queryParams" class="user-select-none" label-width="80px">
-      <el-row v-if="!state.searchStatus">
-        <el-col :xl="4" :lg="6" :md="8" :sm="12" :xs="24">
-          <el-form-item label="关键字" prop="keyWord">
-            <el-input v-model="queryParams.keyWord" :maxlength="100" placeholder="请输入关键字" show-word-limit />
-          </el-form-item>
-        </el-col>
-        <el-col :xl="4" :lg="6" :md="8" :sm="12" :xs="24" class="text-center">
-          <el-space>
-            <el-button :icon="Search" type="primary" @click="handleListQuery()">查询</el-button>
-            <el-button :icon="Refresh" @click="resetQuery">重置</el-button>
-          </el-space>
-        </el-col>
-      </el-row>
-      <el-row v-else>
+      <el-row>
         <el-col :xl="4" :lg="6" :md="8" :sm="12" :xs="24">
           <el-form-item label="菜单名称" prop="menuName">
             <el-input v-model="queryParams.menuName" placeholder="请输入菜单名称" />
@@ -114,14 +100,7 @@ onMounted(async () => {
         </el-col>
       </el-row>
     </el-form>
-    <table-tool-bar
-      v-model:column-data="columnOption"
-      v-model:show-search="state.searchStatus"
-      column-status
-      refresh-status
-      search-status
-      @refresh="resetQuery"
-    >
+    <table-tool-bar v-model:column-data="columnOption" column-status refresh-status @refresh="resetQuery">
       <el-button :icon="Plus" size="small" type="primary" @click="handleAdd" v-authorization="['sys:menu:create']">增加</el-button>
       <el-button :icon="Sort" size="small" type="info" @click="handleExpandAll">折叠/展开</el-button>
     </table-tool-bar>
