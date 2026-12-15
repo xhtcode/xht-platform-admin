@@ -1,4 +1,4 @@
-import { ApiResponse, AxiosError, AxiosInstance, AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from 'axios'
+import type { ApiResponse, AxiosError, AxiosInstance, AxiosRequestConfig, AxiosResponse, InternalAxiosRequestConfig } from 'axios'
 import axios from 'axios'
 import { useMessage } from '@/hooks/use-message'
 import qs from 'qs'
