@@ -1,5 +1,12 @@
 import request, { requestRaw } from '@/utils/request'
-import type { CaptchaResponse, LoginRequest, OAuth2TokenEndpointResponse, PhoneLoginForm } from '@/service/model/login/login.model'
+import type {
+  CaptchaResponse,
+  IdpLoginLogQueryRequest,
+  IdpLoginLogResponse,
+  LoginRequest,
+  OAuth2TokenEndpointResponse,
+  PhoneLoginForm,
+} from '@/service/model/login/login.model'
 import type { ApiResponse } from 'axios'
 import qs from 'qs'
 
@@ -125,5 +132,19 @@ export const logoutToken = (): Promise<ApiResponse<void>> => {
     url: '/token/logout',
     baseURL: baseAuthURL,
     method: 'post',
+  })
+}
+
+/**
+ * 获取当前登录用户登录日志（走 xht-auth）
+ *
+ * @param query 分页查询参数
+ */
+export const getCurrentUserLoginLogs = (query: IdpLoginLogQueryRequest = {}): Promise<ApiResponse<PageResponse<IdpLoginLogResponse>>> => {
+  return request<PageResponse<IdpLoginLogResponse>>({
+    url: '/idp/user/login_log',
+    baseURL: baseAuthURL,
+    method: 'post',
+    data: query,
   })
 }

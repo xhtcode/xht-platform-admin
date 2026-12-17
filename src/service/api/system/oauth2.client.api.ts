@@ -7,20 +7,20 @@ import type {
 } from '@/service/model/system/oauth2.client.model'
 
 /**
- * 后台管理服务前缀
+ * 鉴权服务前缀
  */
-const baseURL: string = import.meta.env.VITE_ADMIN_API_PREFIX
+const baseURL: string = import.meta.env.VITE_AUTH_API_PREFIX
 
 /**
  * api定义
  */
 enum Api {
-  CREATE = '/sys/oauth2/client/create',
-  UPDATE = '/sys/oauth2/client/update/',
-  UPDATE_SECRET = '/sys/oauth2/client/secret',
-  REMOVE_BATCH = '/sys/oauth2/client/remove',
-  QUERY_BY_ID = '/sys/oauth2/client/get/',
-  QUERY_PAGE = '/sys/oauth2/client/page',
+  CREATE = '/idp/registered-client/create',
+  UPDATE = '/idp/registered-client/update/',
+  UPDATE_SECRET = '/idp/registered-client/secret',
+  REMOVE_BATCH = '/idp/registered-client/remove',
+  QUERY_BY_ID = '/idp/registered-client/get/',
+  QUERY_PAGE = '/idp/registered-client/page',
 }
 
 /**
