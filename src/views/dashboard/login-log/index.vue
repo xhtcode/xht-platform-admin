@@ -43,7 +43,7 @@ const getLoginStatusTagType = (status?: number): 'success' | 'danger' | 'info' =
   if (status === 1) {
     return 'success'
   }
-  if (status === 2) {
+  if (status === 0) {
     return 'danger'
   }
   return 'info'
@@ -52,14 +52,17 @@ const getLoginStatusTagType = (status?: number): 'success' | 'danger' | 'info' =
 /**
  * 获取登录状态文本
  *
- * @param status 登录状态：0-其他 1-正常 2-错误
+ * @param status 登录状态：0-失败 1-成功 2-登出
  */
 const getLoginStatusText = (status?: number): string => {
   if (status === 1) {
     return '成功'
   }
-  if (status === 2) {
+  if (status === 0) {
     return '失败'
+  }
+  if (status === 2) {
+    return '登出'
   }
   return '其他'
 }
@@ -92,8 +95,8 @@ onMounted(async () => {
       <el-table-column label="登录状态" prop="loginStatus" align="center" width="100">
         <template #default="{ row }">
           <el-tooltip
-            v-if="row.loginStatus === 2 && row.loginFailReason"
-            :content="row.loginFailReason"
+            v-if="row.loginStatus === 0 && row.resultMsg"
+            :content="row.resultMsg"
             placement="top"
           >
             <el-tag :type="getLoginStatusTagType(row.loginStatus)" effect="light">
