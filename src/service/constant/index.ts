@@ -32,6 +32,11 @@ export const PAGE_PATH_404 = '/404'
 export const PAGE_PATH_LOGIN = '/login'
 
 /**
+ * OAuth2 授权码回调页面路径
+ */
+export const PAGE_PATH_OAUTH2_CALLBACK = '/oauth2/callback'
+
+/**
  * 首页页面名字
  */
 export const HOME_PAGE_PATH = '/'
